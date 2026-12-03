@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>PadalaPauwi — Balikbayan Box Cargo Tracking &amp; Booking System</title>
+    <meta
+      name="description"
+      content="Balikbayan box cargo tracking, booking, container batch management, and PHP payment monitoring for Filipino OFW senders and cargo forwarders."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem("pp_theme");
+          var parsed = raw ? JSON.parse(raw) : {};
+          var mode =
+            parsed.mode === "light" || parsed.mode === "dark" || parsed.mode === "system"
+              ? parsed.mode
+              : "system";
+          var accent =
+            parsed.accent === "blue" ||
+            parsed.accent === "green" ||
+            parsed.accent === "purple" ||
+            parsed.accent === "orange"
+              ? parsed.accent
+              : "blue";
+          var resolved =
+            mode === "system"
+              ? window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : mode;
+          var root = document.documentElement;
+          root.setAttribute("data-theme", resolved);
+          root.setAttribute("data-accent", accent);
+          if (resolved === "dark") root.classList.add("dark");
+          else root.classList.remove("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

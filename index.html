@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PadalaPauwi — Balikbayan Box Cargo Tracking & Booking System</title>
+    <meta
+      name="description"
+      content="Balikbayan Box Cargo Tracking and Booking System for OFW senders, Philippine recipients, and cargo forwarders."
+    />
+    <meta property="og:title" content="PadalaPauwi — Balikbayan Box Cargo Tracking & Booking" />
+    <meta
+      property="og:description"
+      content="Track balikbayan boxes from overseas pickup to final delivery across the Philippines."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('pp_theme');
+          var parsed = raw ? JSON.parse(raw) : {};
+          var mode = parsed.mode || 'light';
+          var accent = parsed.accent || 'blue';
+          var validModes = ['light', 'dark', 'system'];
+          var validAccents = ['blue', 'green', 'purple', 'orange'];
+          if (validModes.indexOf(mode) === -1) mode = 'light';
+          if (validAccents.indexOf(accent) === -1) accent = 'blue';
+          var resolved =
+            mode === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : mode;
+          var root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.setAttribute('data-accent', accent);
+          if (resolved === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

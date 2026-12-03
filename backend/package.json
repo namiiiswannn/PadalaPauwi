@@ -1,0 +1,23 @@
+{
+  "name": "padalapauwi-backend",
+  "version": "1.0.0",
+  "description": "PadalaPauwi Balikbayan Box Cargo Tracking and Booking REST API",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "db:setup": "node src/database/index.js",
+    "db:reset": "node src/database/index.js --reset"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
